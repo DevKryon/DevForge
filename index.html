@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevForge — Roblox Developer Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">D</div>
+        <div>
+          <h2>DevForge</h2>
+          <span>Developer Toolkit</span>
+        </div>
+      </div>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
+        <button class="nav-item" data-page="economy">◈ Economy Calculator</button>
+        <button class="nav-item" data-page="progression">↗ Progression Simulator</button>
+        <button class="nav-item" data-page="rebirth">⟳ Boost & Rebirth</button>
+        <button class="nav-item" data-page="gamepass">◆ Gamepass Calculator</button>
+        <button class="nav-item" data-page="profit">＄ Profit Calculator</button>
+        <button class="nav-item" data-page="library">▤ Config Library</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        All systems operational
+        <small>DevForge v0.7</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ROBLOX DEVELOPER TOOLS</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <span class="version-pill">VERSION 0.7</span>
+      </header>
+
+      <section class="page active" id="dashboard">
+        <div class="hero">
+          <div>
+            <span class="tag">YOUR DEVELOPMENT WORKSPACE</span>
+            <h2>Build smarter.<br><span>Balance better.</span></h2>
+            <p>Plan your Roblox game's economy, progression and monetization with practical calculators.</p>
+          </div>
+          <div class="hero-symbol">D<span>F</span></div>
+        </div>
+
+        <h3 class="section-heading">Your toolkit</h3>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="economy">
+            <span class="tool-icon">◈</span>
+            <h3>Economy Calculator</h3>
+            <p>Calculate upgrade costs and rewards.</p>
+            <span class="card-link">Open tool →</span>
+          </button>
+          <button class="tool-card" data-go="progression">
+            <span class="tool-icon">↗</span>
+            <h3>Progression Simulator</h3>
+            <p>Estimate the time needed to progress.</p>
+            <span class="card-link">Open tool →</span>
+          </button>
+          <button class="tool-card" data-go="rebirth">
+            <span class="tool-icon">⟳</span>
+            <h3>Boost & Rebirth</h3>
+            <p>Explore multipliers and rebirth rewards.</p>
+            <span class="card-link">Open tool →</span>
+          </button>
+          <button class="tool-card" data-go="gamepass">
+            <span class="tool-icon">◆</span>
+            <h3>Gamepass Calculator</h3>
+            <p>Estimate purchases and Robux revenue.</p>
+            <span class="card-link">Open tool →</span>
+          </button>
+          <button class="tool-card" data-go="profit">
+            <span class="tool-icon">＄</span>
+            <h3>Profit Calculator</h3>
+            <p>Compare estimated revenue and expenses.</p>
+            <span class="card-link">Open tool →</span>
+          </button>
+          <button class="tool-card" data-go="library">
+            <span class="tool-icon">▤</span>
+            <h3>Config Library</h3>
+            <p>Save and reuse your configurations.</p>
+            <span class="card-link">Open tool →</span>
+          </button>
+        </div>
+
+        <div class="dashboard-bottom">
+          <div class="panel">
+            <h3>Quick overview</h3>
+            <p>Your workspace is ready. Choose a tool to start planning your game.</p>
+            <div class="overview-row"><span>Available tools</span><strong>6</strong></div>
+            <div class="overview-row"><span>Saved configurations</span><strong id="saved-count">0</strong></div>
+          </div>
+          <div class="panel recommendation">
+            <span class="tag">DEV TIP</span>
+            <h3>Test your economy before launch.</h3>
+            <p>A balanced progression system can make your game more enjoyable. Simulate different settings before implementing them.</p>
+            <button class="primary-btn" data-go="economy">Open calculator →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="economy">
+        <div class="intro">
+          <h2>Economy Calculator</h2>
+          <p>Calculate the cost of upgrades and the rewards players receive.</p>
+        </div>
+        <div class="workspace-grid">
+          <div class="panel">
+            <h3>Configuration</h3>
+            <label>Starting upgrade cost<input id="eco-start" type="number" value="100" min="0"></label>
+            <label>Cost multiplier<input id="eco-mult" type="number" value="1.5" min="0" step="0.01"></label>
+            <label>Number of upgrades<input id="eco-count" type="number" value="10" min="1" max="500"></label>
+            <label>Starting reward<input id="eco-reward" type="number" value="25" min="0"></label>
+            <label>Reward multiplier<input id="eco-reward-mult" type="number" value="1.2" min="0" step="0.01"></label>
+            <button class="primary-btn" id="eco-calculate">Calculate economy</button>
+            <button class="secondary-btn" id="eco-export">Export CSV</button>
+          </div>
+          <div class="panel results-panel">
+            <h3>Results</h3>
+            <div class="metric-grid">
+              <div class="metric"><span>Total upgrade cost</span><strong id="eco-total-cost">—</strong></div>
+              <div class="metric"><span>Total rewards</span><strong id="eco-total-reward">—</strong></div>
+              <div class="metric"><span>Net difference</span><strong id="eco-net">—</strong></div>
+            </div>
+            <div id="eco-advice" class="advice">Run a calculation to see your results.</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Level</th><th>Cost</th><th>Total spent</th><th>Reward</th></tr></thead>
+                <tbody id="eco-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="progression">
+        <div class="intro">
+          <h2>Progression Simulator</h2>
+          <p>Estimate how long players need to afford upgrades.</p>
+        </div>
+        <div class="workspace-grid">
+          <div class="panel">
+            <h3>Player economy</h3>
+            <label>Starting coins<input id="pro-coins" type="number" value="0" min="0"></label>
+            <label>Coins earned per second<input id="pro-income" type="number" value="10" min="0.01" step="0.1"></label>
+            <label>First upgrade price<input id="pro-price" type="number" value="100" min="0"></label>
+            <label>Price multiplier<input id="pro-mult" type="number" value="1.5" min="0" step="0.01"></label>
+            <label>Number of levels<input id="pro-levels" type="number" value="10" min="1" max="500"></label>
+            <button class="primary-btn" id="pro-calculate">Simulate progression</button>
+          </div>
+          <div class="panel results-panel">
+            <h3>Simulation results</h3>
+            <div class="metric-grid">
+              <div class="metric"><span>Total cost</span><strong id="pro-total">—</strong></div>
+              <div class="metric"><span>Estimated time</span><strong id="pro-time">—</strong></div>
+              <div class="metric"><span>Final level</span><strong id="pro-final">—</strong></div>
+            </div>
+            <div id="pro-advice" class="advice">Run a simulation to see your results.</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Level</th><th>Price</th><th>Time to afford</th></tr></thead>
+                <tbody id="pro-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="rebirth">
+        <div class="intro">
+          <h2>Boost & Rebirth</h2>
+          <p>Explore how boosts and rebirth multipliers affect income.</p>
+        </div>
+        <div class="workspace-grid">
+          <div class="panel">
+            <h3>Configuration</h3>
+            <label>Base income per second<input id="reb-income" type="number" value="10" min="0"></label>
+            <label>Boost multiplier<input id="reb-boost" type="number" value="2" min="0" step="0.1"></label>
+            <label>Number of rebirths<input id="reb-count" type="number" value="5" min="0" max="100"></label>
+            <label>Multiplier per rebirth<input id="reb-mult" type="number" value="1.5" min="0" step="0.1"></label>
+            <label>Boost duration (seconds)<input id="reb-duration" type="number" value="60" min="0"></label>
+            <button class="primary-btn" id="reb-calculate">Calculate multipliers</button>
+          </div>
+          <div class="panel results-panel">
+            <h3>Results</h3>
+            <div class="metric-grid">
+              <div class="metric"><span>Rebirth multiplier</span><strong id="reb-result">—</strong></div>
+              <div class="metric"><span>Boosted income/sec</span><strong id="reb-boosted">—</strong></div>
+              <div class="metric"><span>Boost earnings</span><strong id="reb-earnings">—</strong></div>
+            </div>
+            <div id="reb-advice" class="advice">Run a calculation to see your results.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="gamepass">
+        <div class="intro">
+          <h2>Gamepass Calculator</h2>
+          <p>Estimate purchases and Robux revenue from a gamepass.</p>
+        </div>
+        <div class="workspace-grid">
+          <div class="panel">
+            <h3>Gamepass details</h3>
+            <label>Gamepass price (Robux)<input id="gp-price" type="number" value="100" min="0"></label>
+            <label>Estimated purchases<input id="gp-sales" type="number" value="50" min="0"></label>
+            <label>Platform fee (%)<input id="gp-fee" type="number" value="30" min="0" max="100"></label>
+            <p class="field-note">The fee is an editable assumption. Check the current Roblox rules for your actual transaction.</p>
+            <button class="primary-btn" id="gp-calculate">Calculate revenue</button>
+          </div>
+          <div class="panel results-panel">
+            <h3>Revenue estimate</h3>
+            <div class="metric-grid">
+              <div class="metric"><span>Gross Robux</span><strong id="gp-gross">—</strong></div>
+              <div class="metric"><span>Estimated fee</span><strong id="gp-fee-result">—</strong></div>
+              <div class="metric"><span>After fee</span><strong id="gp-net">—</strong></div>
+            </div>
+            <div id="gp-advice" class="advice">Enter your assumptions to estimate revenue.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="profit">
+        <div class="intro">
+          <h2>Profit Calculator</h2>
+          <p>Compare estimated income with your game's expenses.</p>
+        </div>
+        <div class="workspace-grid">
+          <div class="panel">
+            <h3>Financial assumptions</h3>
+            <label>Estimated revenue<input id="pf-revenue" type="number" value="1000" min="0"></label>
+            <label>Development costs<input id="pf-dev" type="number" value="100" min="0"></label>
+            <label>Advertising costs<input id="pf-ads" type="number" value="200" min="0"></label>
+            <label>Other expenses<input id="pf-other" type="number" value="50" min="0"></label>
+            <button class="primary-btn" id="pf-calculate">Calculate result</button>
+          </div>
+          <div class="panel results-panel">
+            <h3>Financial overview</h3>
+            <div class="metric-grid">
+              <div class="metric"><span>Total expenses</span><strong id="pf-costs">—</strong></div>
+              <div class="metric"><span>Estimated result</span><strong id="pf-result">—</strong></div>
+              <div class="metric"><span>Margin</span><strong id="pf-margin">—</strong></div>
+            </div>
+            <div id="pf-advice" class="advice">Enter your assumptions to calculate the result.</div>
+            <p class="field-note">This is a simplified planning estimate, not a real payout or accounting statement.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="library">
+        <div class="intro">
+          <h2>Config Library</h2>
+          <p>Save and reuse your calculator settings on this device.</p>
+        </div>
+        <div class="panel">
+          <h3>Save current configuration</h3>
+          <div class="save-row">
+            <input id="config-name" type="text" placeholder="Configuration name">
+            <button class="primary-btn" id="save-config">Save configuration</button>
+          </div>
+          <h3 class="library-heading">Presets</h3>
+          <div class="preset-row">
+            <button class="secondary-btn" data-preset="balanced">Balanced Simulator</button>
+            <button class="secondary-btn" data-preset="fast">Fast Progression</button>
+            <button class="secondary-btn" data-preset="hardcore">Hardcore Simulator</button>
+          </div>
+          <h3 class="library-heading">Your saved configurations</h3>
+          <div id="config-list" class="config-list"></div>
+        </div>
+      </section>
+
+      <footer>DevForge · Made for Roblox developers · v0.7</footer>
+    </main>
+  </div>
+</body>
+</html>
